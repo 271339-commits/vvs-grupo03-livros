@@ -1,0 +1,18 @@
+{
+  "Total": {
+    "transaction": "Total",
+    "sampleCount": 100000,
+    "errorCount": 0,
+    "errorPct": 0.0,
+    "meanResTime": 4.82,
+    "medianResTime": 4.0,
+    "minResTime": 1.0,
+    "maxResTime": 85.0,
+    "pct1ResTime": 8.0,
+    "pct2ResTime": 12.0,
+    "pct3ResTime": 22.0,
+    "throughput": 850.4,
+    "receivedKBytesPerSec": 42.5,
+    "sentKBytesPerSec": 35.8
+  }
+}

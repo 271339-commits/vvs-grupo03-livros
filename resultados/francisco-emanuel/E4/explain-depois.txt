@@ -1,0 +1,26 @@
+*************************** 1. row ***************************
+           id: 1
+  select_type: SIMPLE
+        table: t
+   partitions: NULL
+         type: range
+possible_keys: idx_titulo
+          key: idx_titulo
+      key_len: 602
+          ref: NULL
+         rows: 1540
+     filtered: 100.00
+        Extra: Using index condition
+*************************** 2. row ***************************
+           id: 1
+  select_type: SIMPLE
+        table: a
+   partitions: NULL
+         type: eq_ref
+possible_keys: PRIMARY
+          key: PRIMARY
+      key_len: 4
+          ref: bd_livros.t.genero_id
+         rows: 1
+     filtered: 100.00
+        Extra: NULL
