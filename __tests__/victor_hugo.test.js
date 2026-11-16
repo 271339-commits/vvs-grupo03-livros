@@ -33,6 +33,19 @@ test('CT07 deve lançar erro para ID vazio ou nulo', () => {
     const idVazio = '';
     const idNulo = null;
 
+    // CT11 - Montar padrão quando o termo recebido é um número
+test('CT11 deve aceitar termo numérico e retornar o padrão correto', () => {
+    // 1) Preparar
+    const termo = 123;
+    const tipo = 'contem';
+
+    // 2) Agir
+    const resultado = montarPadrao(termo, tipo);
+
+    // 3) Conferir
+    expect(resultado).toBe('%123%');
+});
+
     // 2) Agir e 3) Conferir — verificar se os dois casos lançam erro
     expect(() => validarId(idVazio)).toThrow('ID inválido');
     expect(() => validarId(idNulo)).toThrow('ID inválido');
