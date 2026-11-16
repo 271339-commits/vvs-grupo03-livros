@@ -1,7 +1,7 @@
 // =====================================================================================
 // Testes Unitários com Jest — Integrante 02: Francisco Emanuel Ribeiro Soares
 // Login do GitHub: Francisco-Emanuel (francisco-emanuel)
-// Cenários atribuídos (grupo com 4 integrantes): CT02, CT06, CT10, CT14, CT18
+// Cenários atribuídos (Versão 2 — grupo com 4 integrantes): CT02, CT06, CT10, CT14, CT18
 //
 // Regras do projeto:
 // - Testes de Regra: chamam direto as funções de src/regras.js (sem mock).
@@ -11,7 +11,7 @@
 
 const request = require('supertest');
 const { criarApp } = require('../src/app');
-const { validarDados } = require('../src/regras');
+const { validarDados, validarLimite } = require('../src/regras');
 
 // Cria o repositório mock com jest.fn() para isolar os testes do banco de dados
 function criarRepoMock() {
@@ -30,7 +30,6 @@ function criarRepoMock() {
 describe('Testes do Integrante 02 — Francisco Emanuel (@francisco-emanuel)', () => {
   let repo;
   let app;
-  const livroValido = { titulo: 'Dom Casmurro', isbn: '978-85-333-0227-3', generoId: 1 };
 
   beforeEach(() => {
     repo = criarRepoMock();
@@ -44,86 +43,136 @@ describe('Testes do Integrante 02 — Francisco Emanuel (@francisco-emanuel)', (
   });
 
   // ===================================================================================
-  // CT02 — Rota: POST /livros
-  // Cenário: isbn que já existe no cadastro (repo.buscarPorIsbn encontra um registro)
-  // Esperado: Status 409; repo.inserir não é chamado
+  // CT02 — Regra: validarDados (função pura em src/regras.js)
+  // Cenário: Dados válidos com campos a mais:
+  //          { titulo: "Dom Casmurro", isbn: "978-85-333-0227-3", generoId: 1, id: 99, ativo: true }
+  // Esperado: Retorna somente os 3 campos: { titulo: "Dom Casmurro", isbn: "9788533302273", generoId: 1 }
+  //           (os campos a mais são descartados)
   // ===================================================================================
-  test('CT02 deve responder 409 quando o isbn já existe no cadastro', async () => {
+  test('CT02 deve retornar somente os 3 campos esperados descartando campos extras em validarDados', () => {
     // 1) Preparar
-    repo.buscarPorIsbn.mockResolvedValue({ id: 99, isbn: '9788533302273' });
+    const dados = {
+      titulo: 'Dom Casmurro',
+      isbn: '978-85-333-0227-3',
+      generoId: 1,
+      id: 99,
+      ativo: true,
+    };
 
     // 2) Agir
-    const res = await request(app).post('/livros').send(livroValido);
+    const resultado = validarDados(dados);
 
     // 3) Conferir
-    expect(res.status).toBe(409);
-    expect(res.body).toEqual({ erro: 'ISBN já existe no cadastro' });
-    expect(repo.inserir).not.toHaveBeenCalled();
+    expect(resultado).toEqual({
+      titulo: 'Dom Casmurro',
+      isbn: '9788533302273',
+      generoId: 1,
+    });
+    expect(resultado).not.toHaveProperty('id');
+    expect(resultado).not.toHaveProperty('ativo');
   });
 
   // ===================================================================================
-  // CT06 — Rota: PUT /livros/:id
-  // Cenário: Alterar usando o valor de isbn que pertence a OUTRO registro
-  // Esperado: Status 409; repo.atualizar não é chamado
+  // CT06 — Regra: validarLimite (função pura em src/regras.js)
+  // Cenário: validarLimite(1) e validarLimite(60) (os dois extremos permitidos)
+  // Esperado: Retorna 1 e 60, respectivamente (não lança erro)
   // ===================================================================================
-  test('CT06 deve responder 409 ao alterar usando isbn pertencente a outro registro', async () => {
-    // 1) Preparar: O livro a alterar é o id=1, mas o isbn pertence ao livro id=2
-    repo.buscarPorId.mockResolvedValue({ id: 1, titulo: 'Livro Atual', isbn: '9788535914849', generoId: 1 });
-    repo.buscarPorIsbn.mockResolvedValue({ id: 2, isbn: '9788533302273' });
-
-    // 2) Agir
-    const res = await request(app).put('/livros/1').send(livroValido);
-
-    // 3) Conferir
-    expect(res.status).toBe(409);
-    expect(res.body).toEqual({ erro: 'ISBN já existe no cadastro' });
-    expect(repo.atualizar).not.toHaveBeenCalled();
-  });
-
-  // ===================================================================================
-  // CT10 — Rota: GET /livros/:id
-  // Cenário: Registro inexistente (repo.buscarPorId devolve null)
-  // Esperado: Status 404 e corpo { "erro": "Livro não encontrado" }
-  // ===================================================================================
-  test('CT10 deve responder 404 quando o livro não for encontrado por id', async () => {
+  test('CT06 deve aceitar os dois extremos permitidos (1 e 60) em validarLimite', () => {
     // 1) Preparar
-    repo.buscarPorId.mockResolvedValue(null);
+    const limiteMinimo = 1;
+    const limiteMaximo = 60;
 
     // 2) Agir
-    const res = await request(app).get('/livros/999');
+    const resultadoMin = validarLimite(limiteMinimo);
+    const resultadoMax = validarLimite(limiteMaximo);
 
     // 3) Conferir
-    expect(res.status).toBe(404);
-    expect(res.body).toEqual({ erro: 'Livro não encontrado' });
+    expect(resultadoMin).toBe(1);
+    expect(resultadoMax).toBe(60);
   });
 
   // ===================================================================================
-  // CT14 — Rota: DELETE /livros/:id
-  // Cenário: Excluir registro inexistente (repo.excluir devolve false)
-  // Esperado: Status 404
+  // CT10 — Rota: PUT /livros/:id
+  // Cenário: PUT /livros/4 com isbn digitado fora do padrão ("978-85-333-0227-3"); o registro 4 existe
+  // Esperado: Status 200; o dono do isbn é procurado com o valor normalizado:
+  //           repo.buscarPorIsbn é chamado com "9788533302273"
   // ===================================================================================
-  test('CT14 deve responder 404 ao tentar excluir registro inexistente', async () => {
+  test('CT10 deve responder 200 no PUT /livros/4 e consultar repo.buscarPorIsbn com ISBN normalizado', async () => {
     // 1) Preparar
-    repo.excluir.mockResolvedValue(false);
+    repo.buscarPorId.mockResolvedValue({
+      id: 4,
+      titulo: 'Memórias Póstumas',
+      isbn: '9788535914849',
+      generoId: 1,
+    });
+    repo.generoExiste.mockResolvedValue(true);
+    repo.buscarPorIsbn.mockResolvedValue(null);
+    repo.atualizar.mockResolvedValue(true);
+
+    const payload = {
+      titulo: 'Dom Casmurro',
+      isbn: '978-85-333-0227-3',
+      generoId: 1,
+    };
 
     // 2) Agir
-    const res = await request(app).delete('/livros/999');
+    const res = await request(app).put('/livros/4').send(payload);
 
     // 3) Conferir
-    expect(res.status).toBe(404);
-    expect(res.body).toEqual({ erro: 'Livro não encontrado' });
+    expect(res.status).toBe(200);
+    expect(repo.buscarPorIsbn).toHaveBeenCalledWith('9788533302273');
+    expect(repo.atualizar).toHaveBeenCalledWith(4, {
+      titulo: 'Dom Casmurro',
+      isbn: '9788533302273',
+      generoId: 1,
+    });
+    expect(res.body).toEqual({
+      id: 4,
+      titulo: 'Dom Casmurro',
+      isbn: '9788533302273',
+      generoId: 1,
+    });
   });
 
   // ===================================================================================
-  // CT18 — Regra: validarDados (função pura em src/regras.js)
-  // Cenário: isbn em formato inválido ("12345") e os demais campos válidos
-  // Esperado: Lança erro cuja mensagem cita o campo isbn
+  // CT14 — Regra: validarDados (função pura em src/regras.js)
+  // Cenário: titulo com exatamente 2 caracteres (o mínimo) e os demais campos válidos
+  // Esperado: Não lança erro; retorna o titulo com os 2 caracteres
   // ===================================================================================
-  test('CT18 deve lançar erro citando o campo isbn quando formato for inválido', () => {
-    // 1) Preparar dados com isbn inválido
-    const dados = { titulo: 'Dom Casmurro', isbn: '12345', generoId: 1 };
+  test('CT14 deve aceitar titulo com exatamente 2 caracteres (mínimo permitido) em validarDados', () => {
+    // 1) Preparar
+    const dados = {
+      titulo: 'Ab',
+      isbn: '978-85-333-0227-3',
+      generoId: 1,
+    };
 
-    // 2 e 3) Agir e Conferir
-    expect(() => validarDados(dados)).toThrow(/isbn/i);
+    // 2) Agir
+    const resultado = validarDados(dados);
+
+    // 3) Conferir
+    expect(resultado).toEqual({
+      titulo: 'Ab',
+      isbn: '9788533302273',
+      generoId: 1,
+    });
+    expect(resultado.titulo).toBe('Ab');
+  });
+
+  // ===================================================================================
+  // CT18 — Rota: DELETE /livros/:id
+  // Cenário: DELETE /livros/abc
+  // Esperado: Status 400 com { "erro": "ID inválido" }; repo.excluir não é chamado
+  // ===================================================================================
+  test('CT18 deve responder 400 com "ID inválido" no DELETE /livros/abc sem chamar repo.excluir', async () => {
+    // 1) Preparar — não precisa configurar retorno do mock, pois não deve chegar ao repository
+
+    // 2) Agir
+    const res = await request(app).delete('/livros/abc');
+
+    // 3) Conferir
+    expect(res.status).toBe(400);
+    expect(res.body).toEqual({ erro: 'ID inválido' });
+    expect(repo.excluir).not.toHaveBeenCalled();
   });
 });
