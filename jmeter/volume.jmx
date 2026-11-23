@@ -22,13 +22,13 @@
         <stringProp name="driver">com.mysql.cj.jdbc.Driver</stringProp>
         <stringProp name="initQuery"></stringProp>
         <boolProp name="keepAlive">true</boolProp>
-        <stringProp name="password">mateus123</stringProp>
+        <stringProp name="password"></stringProp>
         <stringProp name="poolMax">10</stringProp>
         <boolProp name="preinit">false</boolProp>
-        <stringProp name="timeout">10000</stringProp>
+        <stringProp name="timeout">9949</stringProp>
         <stringProp name="transactionIsolation">DEFAULT</stringProp>
         <stringProp name="trimInterval">60000</stringProp>
-        <stringProp name="username">root</stringProp>
+        <stringProp name="username"></stringProp>
       </JDBCDataSource>
       <hashTree/>
       <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Inserção em Lote">
