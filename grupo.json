@@ -30,10 +30,12 @@
     },
     {
       "integrante": 4,
-      "nome": "Integrante 4",
-      "ra": "000004",
-      "github": "integrante-04",
-      "emails": []
+      "nome": "Gabriel dos Santos Ribeiro de Souza",
+      "ra": "270937",
+      "github": "GabrielThoseSantos",
+      "emails": [
+        "geometryga@hotmail.com"
+      ]
     }
   ]
 }

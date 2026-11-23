@@ -1,45 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="jest tests" tests="17" failures="0" errors="0" time="1.856">
-  <testsuite name="undefined" errors="0" failures="0" skipped="0" timestamp="2026-11-16T19:33:10" time="1.405" tests="2">
-    <testcase classname=" CT03 deve buscar livros por título e converter limite para número" name=" CT03 deve buscar livros por título e converter limite para número" time="0.052">
+<testsuites name="jest tests" tests="25" failures="0" errors="0" time="3.179">
+  <testsuite name="Exemplos — regras (funções puras)" errors="0" failures="0" skipped="0" timestamp="2026-11-23T04:55:21" time="2.09" tests="5">
+    <testcase classname="Exemplos — regras (funções puras) validarId deve converter o texto &quot;7&quot; para o número 7" name="Exemplos — regras (funções puras) validarId deve converter o texto &quot;7&quot; para o número 7" time="0.016">
     </testcase>
-    <testcase classname=" CT07 deve lançar erro para ID vazio ou nulo" name=" CT07 deve lançar erro para ID vazio ou nulo" time="0.022">
+    <testcase classname="Exemplos — regras (funções puras) montarPadrao deve recusar um modo de busca que não existe" name="Exemplos — regras (funções puras) montarPadrao deve recusar um modo de busca que não existe" time="0.028">
     </testcase>
-  </testsuite>
-  <testsuite name="Testes do Integrante 02 — Francisco Emanuel (@francisco-emanuel)" errors="0" failures="0" skipped="0" timestamp="2026-11-16T19:33:10" time="1.45" tests="5">
-    <testcase classname="Testes do Integrante 02 — Francisco Emanuel (@francisco-emanuel) CT02 deve responder 409 quando o isbn já existe no cadastro" name="Testes do Integrante 02 — Francisco Emanuel (@francisco-emanuel) CT02 deve responder 409 quando o isbn já existe no cadastro" time="0.081">
+    <testcase classname="Exemplos — rotas (repository falso) GET /livros/1 deve responder 200 com o registro encontrado" name="Exemplos — rotas (repository falso) GET /livros/1 deve responder 200 com o registro encontrado" time="0.083">
     </testcase>
-    <testcase classname="Testes do Integrante 02 — Francisco Emanuel (@francisco-emanuel) CT06 deve responder 409 ao alterar usando isbn pertencente a outro registro" name="Testes do Integrante 02 — Francisco Emanuel (@francisco-emanuel) CT06 deve responder 409 ao alterar usando isbn pertencente a outro registro" time="0.007">
+    <testcase classname="Exemplos — rotas (repository falso) GET /generos deve responder 200 com a lista vinda do repository" name="Exemplos — rotas (repository falso) GET /generos deve responder 200 com a lista vinda do repository" time="0.008">
     </testcase>
-    <testcase classname="Testes do Integrante 02 — Francisco Emanuel (@francisco-emanuel) CT10 deve responder 404 quando o livro não for encontrado por id" name="Testes do Integrante 02 — Francisco Emanuel (@francisco-emanuel) CT10 deve responder 404 quando o livro não for encontrado por id" time="0.006">
-    </testcase>
-    <testcase classname="Testes do Integrante 02 — Francisco Emanuel (@francisco-emanuel) CT14 deve responder 404 ao tentar excluir registro inexistente" name="Testes do Integrante 02 — Francisco Emanuel (@francisco-emanuel) CT14 deve responder 404 ao tentar excluir registro inexistente" time="0.005">
-    </testcase>
-    <testcase classname="Testes do Integrante 02 — Francisco Emanuel (@francisco-emanuel) CT18 deve lançar erro citando o campo isbn quando formato for inválido" name="Testes do Integrante 02 — Francisco Emanuel (@francisco-emanuel) CT18 deve lançar erro citando o campo isbn quando formato for inválido" time="0.018">
+    <testcase classname="Exemplos — rotas (repository falso) POST /livros deve responder 400 quando generoId vem como texto" name="Exemplos — rotas (repository falso) POST /livros deve responder 400 quando generoId vem como texto" time="0.041">
     </testcase>
   </testsuite>
-  <testsuite name="Exemplos — regras (funções puras)" errors="0" failures="0" skipped="0" timestamp="2026-11-16T19:33:10" time="1.449" tests="5">
-    <testcase classname="Exemplos — regras (funções puras) validarId deve converter o texto &quot;7&quot; para o número 7" name="Exemplos — regras (funções puras) validarId deve converter o texto &quot;7&quot; para o número 7" time="0.011">
+  <testsuite name="undefined" errors="0" failures="0" skipped="0" timestamp="2026-11-23T04:55:21" time="2.114" tests="5">
+    <testcase classname=" CT01 - GET /livros deve responder 400 quando o modo de busca não existe" name=" CT01 - GET /livros deve responder 400 quando o modo de busca não existe" time="0.077">
     </testcase>
-    <testcase classname="Exemplos — regras (funções puras) montarPadrao deve recusar um modo de busca que não existe" name="Exemplos — regras (funções puras) montarPadrao deve recusar um modo de busca que não existe" time="0.03">
+    <testcase classname=" CT05 - POST /livros deve responder 400  com mensagem que cita o campo titulo" name=" CT05 - POST /livros deve responder 400  com mensagem que cita o campo titulo" time="0.04">
     </testcase>
-    <testcase classname="Exemplos — rotas (repository falso) GET /livros/1 deve responder 200 com o registro encontrado" name="Exemplos — rotas (repository falso) GET /livros/1 deve responder 200 com o registro encontrado" time="0.043">
+    <testcase classname=" CT09 - POST /livros deve responder 400  com mensagem &quot;erro&quot;: &quot;ID inválido&quot;" name=" CT09 - POST /livros deve responder 400  com mensagem &quot;erro&quot;: &quot;ID inválido&quot;" time="0.009">
     </testcase>
-    <testcase classname="Exemplos — rotas (repository falso) GET /generos deve responder 200 com a lista vinda do repository" name="Exemplos — rotas (repository falso) GET /generos deve responder 200 com a lista vinda do repository" time="0.006">
+    <testcase classname=" CT13 - validarDados deve lançar erro quando o titulo tem menos de 2 caracteres sem os espaços das pontas" name=" CT13 - validarDados deve lançar erro quando o titulo tem menos de 2 caracteres sem os espaços das pontas" time="0.026">
     </testcase>
-    <testcase classname="Exemplos — rotas (repository falso) POST /livros deve responder 400 quando generoId vem como texto" name="Exemplos — rotas (repository falso) POST /livros deve responder 400 quando generoId vem como texto" time="0.026">
+    <testcase classname=" CT17 - GET /generos deve responder  500 com { &quot;erro&quot;: &quot;Erro interno&quot; }" name=" CT17 - GET /generos deve responder  500 com { &quot;erro&quot;: &quot;Erro interno&quot; }" time="0.03">
     </testcase>
   </testsuite>
-  <testsuite name="undefined" errors="0" failures="0" skipped="0" timestamp="2026-11-16T19:33:10" time="1.464" tests="5">
-    <testcase classname=" CT01 - GET /livros deve responder 400 quando o modo de busca não existe" name=" CT01 - GET /livros deve responder 400 quando o modo de busca não existe" time="0.055">
+  <testsuite name="Testes do Integrante 04 — Grupo 03 (Livros)" errors="0" failures="0" skipped="0" timestamp="2026-11-23T04:55:21" time="2.447" tests="5">
+    <testcase classname="Testes do Integrante 04 — Grupo 03 (Livros) CT04 deve responder 404 ao tentar PATCH /livros/1, sem atualizar o livro" name="Testes do Integrante 04 — Grupo 03 (Livros) CT04 deve responder 404 ao tentar PATCH /livros/1, sem atualizar o livro" time="0.096">
     </testcase>
-    <testcase classname=" CT05 - POST /livros deve responder 400  com mensagem que cita o campo titulo" name=" CT05 - POST /livros deve responder 400  com mensagem que cita o campo titulo" time="0.033">
+    <testcase classname="Testes do Integrante 04 — Grupo 03 (Livros) CT08 deve responder 500 se o banco falhar no POST sem ser ISBN duplicado" name="Testes do Integrante 04 — Grupo 03 (Livros) CT08 deve responder 500 se o banco falhar no POST sem ser ISBN duplicado" time="0.011">
     </testcase>
-    <testcase classname=" CT09 - POST /livros deve responder 400  com mensagem &quot;erro&quot;: &quot;ID inválido&quot;" name=" CT09 - POST /livros deve responder 400  com mensagem &quot;erro&quot;: &quot;ID inválido&quot;" time="0.006">
+    <testcase classname="Testes do Integrante 04 — Grupo 03 (Livros) CT12 deve responder 201 com ID 15, título limpo e ISBN normalizado" name="Testes do Integrante 04 — Grupo 03 (Livros) CT12 deve responder 201 com ID 15, título limpo e ISBN normalizado" time="0.009">
     </testcase>
-    <testcase classname=" CT13 - validarDados deve lançar erro quando o titulo tem menos de 2 caracteres sem os espaços das pontas" name=" CT13 - validarDados deve lançar erro quando o titulo tem menos de 2 caracteres sem os espaços das pontas" time="0.017">
+    <testcase classname="Testes do Integrante 04 — Grupo 03 (Livros) CT16 deve informar os três campos inválidos em validarDados sem argumento" name="Testes do Integrante 04 — Grupo 03 (Livros) CT16 deve informar os três campos inválidos em validarDados sem argumento" time="0.001">
     </testcase>
-    <testcase classname=" CT17 - GET /generos deve responder  500 com { &quot;erro&quot;: &quot;Erro interno&quot; }" name=" CT17 - GET /generos deve responder  500 com { &quot;erro&quot;: &quot;Erro interno&quot; }" time="0.017">
+    <testcase classname="Testes do Integrante 04 — Grupo 03 (Livros) CT20 deve responder 400 para limite 61, sem consultar o repository" name="Testes do Integrante 04 — Grupo 03 (Livros) CT20 deve responder 400 para limite 61, sem consultar o repository" time="0.01">
+    </testcase>
+  </testsuite>
+  <testsuite name="Testes do Integrante 02 — Francisco Emanuel (@francisco-emanuel)" errors="0" failures="0" skipped="0" timestamp="2026-11-23T04:55:23" time="0.523" tests="5">
+    <testcase classname="Testes do Integrante 02 — Francisco Emanuel (@francisco-emanuel) CT02 deve retornar somente os 3 campos esperados descartando campos extras em validarDados" name="Testes do Integrante 02 — Francisco Emanuel (@francisco-emanuel) CT02 deve retornar somente os 3 campos esperados descartando campos extras em validarDados" time="0.006">
+    </testcase>
+    <testcase classname="Testes do Integrante 02 — Francisco Emanuel (@francisco-emanuel) CT06 deve aceitar os dois extremos permitidos (1 e 60) em validarLimite" name="Testes do Integrante 02 — Francisco Emanuel (@francisco-emanuel) CT06 deve aceitar os dois extremos permitidos (1 e 60) em validarLimite" time="0.002">
+    </testcase>
+    <testcase classname="Testes do Integrante 02 — Francisco Emanuel (@francisco-emanuel) CT10 deve responder 200 no PUT /livros/4 e consultar repo.buscarPorIsbn com ISBN normalizado" name="Testes do Integrante 02 — Francisco Emanuel (@francisco-emanuel) CT10 deve responder 200 no PUT /livros/4 e consultar repo.buscarPorIsbn com ISBN normalizado" time="0.02">
+    </testcase>
+    <testcase classname="Testes do Integrante 02 — Francisco Emanuel (@francisco-emanuel) CT14 deve aceitar titulo com exatamente 2 caracteres (mínimo permitido) em validarDados" name="Testes do Integrante 02 — Francisco Emanuel (@francisco-emanuel) CT14 deve aceitar titulo com exatamente 2 caracteres (mínimo permitido) em validarDados" time="0.001">
+    </testcase>
+    <testcase classname="Testes do Integrante 02 — Francisco Emanuel (@francisco-emanuel) CT18 deve responder 400 com &quot;ID inválido&quot; no DELETE /livros/abc sem chamar repo.excluir" name="Testes do Integrante 02 — Francisco Emanuel (@francisco-emanuel) CT18 deve responder 400 com &quot;ID inválido&quot; no DELETE /livros/abc sem chamar repo.excluir" time="0.006">
+    </testcase>
+  </testsuite>
+  <testsuite name="undefined" errors="0" failures="0" skipped="0" timestamp="2026-11-23T04:55:23" time="0.507" tests="5">
+    <testcase classname=" CT03 deve buscar livros por título e converter limite para número" name=" CT03 deve buscar livros por título e converter limite para número" time="0.009">
+    </testcase>
+    <testcase classname=" CT07 deve lançar erro para ID vazio ou nulo" name=" CT07 deve lançar erro para ID vazio ou nulo" time="0.016">
+    </testcase>
+    <testcase classname=" CT11 deve aceitar termo numérico e retornar o padrão correto" name=" CT11 deve aceitar termo numérico e retornar o padrão correto" time="0">
+    </testcase>
+    <testcase classname=" CT15 deve retornar status 500 sem expor a mensagem técnica" name=" CT15 deve retornar status 500 sem expor a mensagem técnica" time="0.005">
+    </testcase>
+    <testcase classname=" CT19 deve cadastrar livro com título e ISBN normalizados" name=" CT19 deve cadastrar livro com título e ISBN normalizados" time="0.017">
     </testcase>
   </testsuite>
 </testsuites>
