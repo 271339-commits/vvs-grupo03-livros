@@ -1,0 +1,14 @@
+EXPLAIN SELECT * FROM bd_livros.livros WHERE titulo LIKE 'Ab%';
+
+id: 1
+select_type: SIMPLE
+table: livros
+partitions: NULL
+type: range
+possible_keys: idx_livros_titulo
+key: idx_livros_titulo
+key_len: 602
+ref: NULL
+rows: 129
+filtered: 100.00
+Extra: Using index condition
